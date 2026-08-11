@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Jadwalka daryeelka nafta, cibaadada, caafimaadka, shaqada iyo horumarka maalin kasta.">
+<meta name="theme-color" content="#0d1e18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daryeelka Nafta">
+<title>Jadwalka Daryeelka Nafta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0d1e18;
+    --bg-card:#122a21;
+    --bg-card-2:#153025;
+    --line:#264b3c;
+    --gold:#c9a24b;
+    --gold-soft:#e3c988;
+    --teal:#6fa593;
+    --ivory:#f1ecdd;
+    --muted:#8fac9f;
+    --shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #163829 0%, var(--bg-deep) 60%),
+      var(--bg-deep);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    padding-bottom:80px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- Star motif ---------- */
+  .star8{
+    display:inline-block;
+    width:1em; height:1em;
+    background: conic-gradient(from 0deg,
+      var(--gold) 0deg 22.5deg, transparent 22.5deg 45deg,
+      var(--gold) 45deg 67.5deg, transparent 67.5deg 90deg,
+      var(--gold) 90deg 112.5deg, transparent 112.5deg 135deg,
+      var(--gold) 135deg 157.5deg, transparent 157.5deg 180deg,
+      var(--gold) 180deg 202.5deg, transparent 202.5deg 225deg,
+      var(--gold) 225deg 247.5deg, transparent 247.5deg 270deg,
+      var(--gold) 270deg 292.5deg, transparent 292.5deg 315deg,
+      var(--gold) 315deg 337.5deg, transparent 337.5deg 360deg);
+    -webkit-mask: radial-gradient(circle, black 32%, transparent 33%) exclude, none;
+    border-radius:2px;
+    transform: rotate(0deg);
+    opacity:0.9;
+  }
+
+  .bg-lattice{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    opacity:0.05;
+    background-image:
+      linear-gradient(45deg, var(--gold) 1px, transparent 1px),
+      linear-gradient(-45deg, var(--gold) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 70%);
+  }
+
+  header.hero{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:64px 24px 40px;
+    text-align:center;
+  }
+  .rosette{
+    width:88px; height:88px;
+    margin:0 auto 22px;
+    position:relative;
+  }
+  .rosette svg{ width:100%; height:100%; }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:clamp(30px,5vw,44px);
+    margin:0 0 10px;
+    color:var(--ivory);
+    letter-spacing:0.01em;
+  }
+  .subdate{
+    color:var(--muted);
+    font-size:14px;
+    letter-spacing:0.04em;
+  }
+
+  .progress-wrap{
+    max-width:760px;
+    margin:0 auto 8px;
+    padding:0 24px;
+    position:relative;
+    z-index:1;
+  }
+  .progress-ring-box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+    background:linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 26px;
+    box-shadow:var(--shadow);
+  }
+  .ring{
+    width:76px; height:76px;
+    border-radius:50%;
+    position:relative;
+    flex:0 0 auto;
+    background: conic-gradient(var(--gold) calc(var(--pct,0)*1%), #23392f calc(var(--pct,0)*1%));
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.5s ease;
+  }
+  .ring::before{
+    content:"";
+    position:absolute; inset:7px;
+    border-radius:50%;
+    background:var(--bg-card);
+  }
+  .ring span{
+    position:relative;
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:18px;
+    color:var(--gold-soft);
+  }
+  .progress-text{ font-size:13.5px; color:var(--muted); line-height:1.6; }
+  .progress-text b{ color:var(--ivory); font-weight:600; }
+
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:36px 24px 0;
+    position:relative;
+    z-index:1;
+  }
+
+  section.card{
+    background:linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 26px 22px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  section.card::before{
+    content:"";
+    position:absolute; top:-40px; right:-40px;
+    width:140px; height:140px;
+    background: conic-gradient(from 0deg, var(--gold) 0 8%, transparent 8% 17%, var(--gold) 17% 25%, transparent 25% 33%, var(--gold) 33% 42%, transparent 42% 50%, var(--gold) 50% 58%, transparent 58% 67%, var(--gold) 67% 75%, transparent 75% 83%, var(--gold) 83% 92%, transparent 92% 100%);
+    opacity:0.05;
+    border-radius:50%;
+  }
+
+  .card-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  .card-title-wrap{ display:flex; align-items:center; gap:10px; }
+  .card-num{
+    font-family:'Amiri', serif;
+    color:var(--gold);
+    font-size:14px;
+    opacity:0.8;
+  }
+  h2{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:21px;
+    margin:0;
+    color:var(--ivory);
+  }
+  .mini-count{
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+    letter-spacing:0.03em;
+  }
+
+  ul.checklist{ list-style:none; margin:0; padding:0; }
+  ul.checklist li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:9px 4px;
+    border-radius:10px;
+    transition:background 0.2s ease;
+    cursor:pointer;
+  }
+  ul.checklist li:hover{ background:rgba(201,162,75,0.06); }
+
+  .box{
+    flex:0 0 auto;
+    width:20px; height:20px;
+    margin-top:2px;
+    border:1.5px solid var(--teal);
+    border-radius:5px;
+    position:relative;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .box.checked{
+    background:var(--gold);
+    border-color:var(--gold);
+  }
+  .box.checked::after{
+    content:"";
+    position:absolute;
+    left:5px; top:1px;
+    width:6px; height:11px;
+    border:solid var(--bg-deep);
+    border-width:0 2px 2px 0;
+    transform:rotate(40deg);
+  }
+  .item-text{
+    font-size:15px;
+    color:var(--ivory);
+    transition:color 0.2s ease, opacity 0.2s ease;
+  }
+  li.done .item-text{ color:var(--muted); opacity:0.65; text-decoration:line-through; text-decoration-color:var(--teal); }
+
+  /* Quotes */
+  .quote-box{
+    position:relative;
+    border:1px solid var(--gold);
+    border-radius:16px;
+    padding:26px 24px;
+    margin:30px 0;
+    background:linear-gradient(180deg, rgba(201,162,75,0.08), transparent);
+  }
+  .quote-box .corner{
+    position:absolute; width:14px; height:14px;
+  }
+  .quote-box .corner.tl{ top:-7px; left:-7px; }
+  .quote-box .corner.tr{ top:-7px; right:-7px; }
+  .quote-box .corner.bl{ bottom:-7px; left:-7px; }
+  .quote-box .corner.br{ bottom:-7px; right:-7px; }
+  .quote-label{
+    font-size:11px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .quote-text{
+    font-family:'Amiri', serif;
+    font-style:italic;
+    font-size:19px;
+    line-height:1.65;
+    color:var(--ivory);
+    margin:0;
+  }
+
+  /* Monthly review */
+  .review-q{ margin-bottom:16px; }
+  .review-q label{
+    display:block;
+    font-size:14px;
+    color:var(--gold-soft);
+    margin-bottom:6px;
+    font-weight:500;
+  }
+  .review-q textarea{
+    width:100%;
+    min-height:56px;
+    background:rgba(0,0,0,0.18);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    resize:vertical;
+    outline:none;
+    transition:border-color 0.2s ease;
+  }
+  .review-q textarea:focus{ border-color:var(--gold); }
+  .review-q textarea::placeholder{ color:#5c7468; }
+
+  .month-select{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .month-select select{
+    background:rgba(0,0,0,0.25);
+    color:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:6px 10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+  }
+
+  .save-note{
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:6px;
+    min-height:16px;
+    opacity:0;
+    transition:opacity 0.4s ease;
+  }
+  .save-note.show{ opacity:1; }
+
+  footer{
+    max-width:760px;
+    margin:40px auto 0;
+    padding:0 24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    position:relative; z-index:1;
+  }
+  .reset-btn{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+    padding:8px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:18px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+    font-family:'Work Sans', sans-serif;
+  }
+  .reset-btn:hover{ border-color:var(--gold); color:var(--gold-soft); }
+
+  .install-wrap{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .install-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:linear-gradient(180deg, var(--gold), var(--gold-soft));
+    color:var(--bg-deep);
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    padding:11px 22px;
+    border:none;
+    border-radius:24px;
+    cursor:pointer;
+    box-shadow:0 10px 24px -10px rgba(201,162,75,0.7);
+    transition:transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .install-btn svg{ width:16px; height:16px; }
+  .install-btn:hover{ transform:translateY(-1px); box-shadow:0 14px 28px -10px rgba(201,162,75,0.85); }
+  .install-btn:active{ transform:translateY(0); }
+  .install-btn.hidden{ display:none; }
+  .install-hint{
+    font-size:11.5px;
+    color:var(--muted);
+    max-width:300px;
+    line-height:1.5;
+  }
+  .install-hint.hidden{ display:none; }
+
+  /* ---------- Mobile responsiveness ---------- */
+  @media (max-width: 480px){
+    header.hero{ padding:40px 16px 28px; }
+    header.hero h1{ font-size:26px; line-height:1.25; }
+    .rosette{ width:64px; height:64px; margin-bottom:16px; }
+
+    .progress-wrap, main, footer{ padding-left:12px; padding-right:12px; }
+
+    .progress-ring-box{
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:14px;
+      padding:20px 14px;
+    }
+    .ring{ width:70px; height:70px; }
+    .ring span{ font-size:16px; }
+
+    section.card{ padding:20px 16px 18px; border-radius:14px; }
+    .card-head{ flex-wrap:wrap; gap:8px; }
+    h2{ font-size:19px; }
+    .item-text{ font-size:14.5px; line-height:1.5; }
+    ul.checklist li{ padding:10px 2px; gap:11px; }
+
+    .renderTouchTarget{
+      -webkit-tap-highlight-color: transparent;
+    }
+    ul.checklist li:active{ background:rgba(201,162,75,0.12); }
+
+    .quote-text{ font-size:16.5px; }
+    .quote-box{ padding:20px 16px; }
+
+    .review-q textarea{ min-height:48px; font-size:15px; }
+    .month-select{ flex-wrap:wrap; gap:8px; }
+
+    body{ padding-bottom:60px; }
+  }
+
+  @media (max-width: 360px){
+    header.hero h1{ font-size:23px; }
+    .card-head h2{ font-size:18px; }
+    .mini-count{ font-size:11px; }
+  }
+
+  @media (min-width: 481px) and (max-width: 640px){
+    .progress-ring-box{ padding:18px 18px; gap:16px; }
+    header.hero{ padding:48px 18px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-lattice"></div>
+
+<header class="hero">
+  <div class="rosette">
+    <svg viewBox="0 0 100 100">
+      <g fill="none" stroke="#c9a24b" stroke-width="1.1" opacity="0.9">
+        <circle cx="50" cy="50" r="46"/>
+        <circle cx="50" cy="50" r="34"/>
+        <g id="starlines"></g>
+      </g>
+    </svg>
+  </div>
+  <div class="eyebrow">Jadwalka Maalinlaha ah</div>
+  <h1>Daryeelka Nafta iyo Isbeddelka Cusub</h1>
+  <div class="subdate" id="todayLabel">—</div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-ring-box">
+    <div class="ring" id="ringToday"><span id="ringPct">0%</span></div>
+    <div class="progress-text">
+      Horumarka maanta: <b id="doneCount">0</b> / <span id="totalCount">0</span> waxyaabood oo la dhammeeyay.<br>
+      "Horumar yar oo joogto ah ayaa horseeda guulo waaweyn."
+    </div>
+  </div>
+  <div class="save-note" id="saveStatus"></div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  Xogtaadu waxay ku kaydsan tahay taleefankaaga/browser-kaaga oo kaliya — cid kale ma arki karto.
+  <br>
+  <button class="reset-btn" id="resetBtn">Dib u deji maanta</button>
+  <div class="install-wrap">
+    <button class="install-btn hidden" id="installBtn" aria-label="Install app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Ku rakib App (Offline)
+    </button>
+    <div class="install-hint hidden" id="installHint">
+      Si aad u rakibto: furo menu-ka browser-ka kuna doorto "Rakib app" ama "Add to Home screen".
+    </div>
+  </div>
+</footer>
+
+<script>
+// Safety net: if the host environment doesn't expose window.storage
+// (or it errors), fall back to an in-memory store so the app still
+// works for the current session instead of showing a blank page.
+if(!window.storage || typeof window.storage.get !== 'function'){
+  console.warn('window.storage unavailable — using in-memory fallback (data will not persist across visits).');
+  const mem = {};
+  window.storage = {
+    async get(key){ return (key in mem) ? { key, value: mem[key], shared:false } : null; },
+    async set(key, value){ mem[key] = value; return { key, value, shared:false }; },
+    async delete(key){ delete mem[key]; return { key, deleted:true, shared:false }; },
+    async list(prefix){ return { keys: Object.keys(mem).filter(k => !prefix || k.startsWith(prefix)) }; }
+  };
+}
+
+const SECTIONS = [
+  { id:'cibaado', title:'Cibaado', items:[
+    'Ilaalinta salaadaha shanta wakhti',
+    'Salaatul-Duhaa',
+    'Salaatul-Layl (Tahajjud)',
+    'Akhrinta Qur’aanka Kariimka ah',
+    'Barashada tafsiirka Qur’aanka iyo axkaamta Islaamka',
+    'Adkaar iyo ducooyinka maalinlaha ah',
+    'Tasbiix iyo xuska Alle',
+    'Soonka Isniinta iyo Khamiista',
+    'Bixinta sadaqada',
+    'Daryeelka iyo u adeegidda waalidka',
+  ]},
+  { id:'caafimaad', title:'Caafimaad', items:[
+    'Cab 1.5–2 litir oo biyo ah maalintii',
+    'Samee jimicsi ama socod 30 daqiiqo ah',
+    'Cun cunto caafimaad leh oo dheellitiran',
+    'Seexo 5–7 saacadood habeenkii',
+    'Daryeel caafimaadka maskaxda iyo nafsadda',
+    'Daryeel caafimaadka ilkaha iyo indhaha',
+    'Daryeel maqaarka iyo timaha',
+    'La soco isticmaalka fiitamiinnada iyo baahiyaha jidhka',
+  ]},
+  { id:'cilmi', title:'Cilmiga iyo Koboca', items:[
+    'Baro tafsiirka Qur’aanka iyo axkaamta Islaamka',
+    'Horumari luqadda Ingiriisiga',
+    'Baro xirfado cusub (Revit, AutoCAD, ETABS, Photoshop, AI iyo xirfadaha kale ee aan u baahanahay)',
+    'Akhri buug 30–50 daqiiqo maalin kasta',
+    'Qor Journal subax kasta',
+    'Dhagayso Podcast-yo waxbarasho',
+    'Akhri Articles cilmiyeed iyo kuwo horumarineed',
+  ]},
+  { id:'camal', title:'Camal (Shaqo)', items:[
+    'Qorshee shaqooyinka maalinta',
+    'La soco ama booqo hawlaha Site Engineer-ka',
+    'Dhammee ugu yaraan hal cashar ama koorso online ah',
+    'Horumari xirfadaha Injineernimada',
+    'Horumari xirfadaha iibka iyo adeegga macaamiisha',
+    'Kor u qaad waxqabadka shaqada maalin kasta',
+  ]},
+  { id:'bulsho', title:'Nolosha Bulshada', items:[
+    'Waqti la qaado waalidka iyo qoyska',
+    'La kulmo ama la xiriir saaxiibo wanaagsan',
+    'Dhis xiriirro wanaagsan oo waxtar leh',
+    'Ka fogow dadka iyo waxyaabaha waqtiga luminaya',
+  ]},
+  { id:'nafta', title:'Horumarka Nafta', items:[
+    'Qor saddex (3) waxyaalood oo aad ku mahadnaqayso',
+    'Dib u eeg yoolalkaaga maalin kasta',
+    'Samee hal tallaabo oo kuu dhoweynaysa riyadaada',
+    'Xasuuso guulaha yaryar ee aad gaadhay',
+  ]},
+];
+
+const REVIEW_QUESTIONS = [
+  'Maxaan bishan ku guulaystay?',
+  'Maxay ahaayeen caqabadihii i hor yimid?',
+  'Maxaan ka bartay?',
+  'Maxaan joojin doonaa?',
+  'Maxaan sii wadi doonaa?',
+  'Maxaan ku dari doonaa bisha xigta?',
+  'Heerkee ayaan ka gaadhay yoolalkayga?',
+  'Maxay noqon doonaan mudnaantayda bisha soo socota?',
+];
+
+const SOMALI_MONTHS = ['Janaayo','Febraayo','Maarso','Abriil','Maajo','Juun','Luuliyo','Ogosto','Sebtembar','Oktoobar','Nofembar','Disembar'];
+const SOMALI_DAYS = ['Axad','Isniin','Talaado','Arbaco','Khamiis','Jimce','Sabti'];
+
+function dateKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function monthKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+
+const today = new Date();
+const todayKey = dateKey(today);
+document.getElementById('todayLabel').textContent =
+  SOMALI_DAYS[today.getDay()] + ', ' + today.getDate() + ' ' + SOMALI_MONTHS[today.getMonth()] + ' ' + today.getFullYear();
+
+let state = {}; // { itemId: true/false }
+let totalItems = 0;
+SECTIONS.forEach(s => totalItems += s.items.length);
+document.getElementById('totalCount').textContent = totalItems;
+
+function computeProgress(){
+  let done = 0;
+  Object.values(state).forEach(v => { if(v) done++; });
+  const pct = totalItems ? Math.round((done/totalItems)*100) : 0;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('ringPct').textContent = pct + '%';
+  document.getElementById('ringToday').style.setProperty('--pct', pct);
+}
+
+function renderSections(){
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  SECTIONS.forEach((sec, si) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    const doneInSec = () => sec.items.reduce((acc,_,i)=> acc + (state[sec.id+'-'+i] ? 1:0), 0);
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-num">0${si+1}</span>
+          <h2>${sec.title}</h2>
+        </div>
+        <div class="mini-count" data-mini="${sec.id}"></div>
+      </div>
+      <ul class="checklist" data-list="${sec.id}"></ul>
+    `;
+    main.appendChild(card);
+
+    const ul = card.querySelector('ul');
+    sec.items.forEach((text, i) => {
+      const itemId = sec.id + '-' + i;
+      const li = document.createElement('li');
+      li.dataset.id = itemId;
+      li.innerHTML = `<span class="box"></span><span class="item-text">${text}</span>`;
+      li.addEventListener('click', () => toggleItem(itemId));
+      ul.appendChild(li);
+    });
+    updateSectionUI(sec.id);
+  });
+}
+
+function updateSectionUI(secId){
+  const sec = SECTIONS.find(s => s.id === secId);
+  const ul = document.querySelector(`ul[data-list="${secId}"]`);
+  let done = 0;
+  sec.items.forEach((_, i) => {
+    const itemId = secId + '-' + i;
+    const li = ul.querySelector(`li[data-id="${itemId}"]`);
+    const checked = !!state[itemId];
+    if(checked) done++;
+    li.classList.toggle('done', checked);
+    li.querySelector('.box').classList.toggle('checked', checked);
+  });
+  document.querySelector(`[data-mini="${secId}"]`).textContent = `${done} / ${sec.items.length}`;
+}
+
+let saveTimer = null;
+let isSaving = false;
+let saveQueued = false;
+
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => runSave(), 300);
+}
+
+async function runSave(){
+  if(isSaving){
+    saveQueued = true; // another change came in while a save was in flight
+    return;
+  }
+  isSaving = true;
+  const snapshot = JSON.stringify(state); // freeze what we're saving right now
+  const ok = await saveWithRetry('entries:' + todayKey, snapshot, 3);
+  isSaving = false;
+  setSaveIndicator(ok);
+  if(saveQueued){
+    saveQueued = false;
+    runSave(); // catch up with the latest state
+  }
+}
+
+async function saveWithRetry(key, value, attemptsLeft){
+  try{
+    await withTimeout(window.storage.set(key, value, false), 4000);
+    return true;
+  }catch(e){
+    console.error('Save attempt failed:', e);
+    if(attemptsLeft > 1){
+      await new Promise(r => setTimeout(r, 500));
+      return saveWithRetry(key, value, attemptsLeft - 1);
+    }
+    return false;
+  }
+}
+
+function setSaveIndicator(ok){
+  const el = document.getElementById('saveStatus');
+  if(!el) return;
+  el.textContent = ok ? '' : 'Kaydintu ma shaqeynin — isbeddelku wuxuu ku hadhay bogga oo kaliya';
+  el.classList.toggle('show', !ok);
+}
+
+function toggleItem(itemId){
+  state[itemId] = !state[itemId];
+  const secId = itemId.split('-')[0];
+  updateSectionUI(secId);
+  computeProgress();
+  persist();
+}
+
+async function loadToday(){
+  // Render immediately with whatever we have (empty state) so the
+  // checklist is never blank while storage is being fetched.
+  renderSections();
+  computeProgress();
+
+  try{
+    const res = await withTimeout(window.storage.get('entries:' + todayKey, false), 4000);
+    const loaded = res && res.value ? JSON.parse(res.value) : {};
+    state = loaded;
+    renderSections();
+    computeProgress();
+  }catch(e){
+    console.error('Load failed, starting fresh for today:', e);
+  }
+}
+
+function withTimeout(promise, ms){
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+  ]);
+}
+
+document.getElementById('resetBtn').addEventListener('click', async () => {
+  if(!confirm('Ma hubtaa inaad dib u deji doonto liiskaaga maanta?')) return;
+  state = {};
+  renderSections();
+  computeProgress();
+  const ok = await saveWithRetry('entries:' + todayKey, JSON.stringify(state), 3);
+  setSaveIndicator(ok);
+});
+
+/* ---------------- Rosette star lines (signature ornament) ---------------- */
+(function drawRosette(){
+  const g = document.getElementById('starlines');
+  const cx=50, cy=50, r1=46, points=8;
+  let path = '';
+  for(let i=0;i<points;i++){
+    const a1 = (i/points)*2*Math.PI - Math.PI/2;
+    const a2 = ((i+3)/points)*2*Math.PI - Math.PI/2;
+    const x1 = cx + r1*Math.cos(a1), y1 = cy + r1*Math.sin(a1);
+    const x2 = cx + r1*Math.cos(a2), y2 = cy + r1*Math.sin(a2);
+    path += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="#c9a24b" stroke-width="0.7" opacity="0.7"/>`;
+  }
+  g.innerHTML = path;
+})();
+
+/* ---------------- Build quotes + monthly review into DOM ---------------- */
+function appendStaticContent(){
+  const main = document.getElementById('main');
+
+  const q1 = document.createElement('div');
+  q1.className = 'quote-box';
+  q1.innerHTML = `
+    <span class="star8 corner tl"></span><span class="star8 corner tr"></span>
+    <span class="star8 corner bl"></span><span class="star8 corner br"></span>
+    <div class="quote-label">Hal-ku-dhegga Maalinlaha ah</div>
+    <p class="quote-text">"Maanta waxaan noqonayaa qof ka wanaagsan kii aan shalay ahaa. Horumar yar oo joogto ahi wuxuu horseedaa guulo waaweyn."</p>
+  `;
+  main.appendChild(q1);
+
+  // Monthly review card
+  const reviewCard = document.createElement('section');
+  reviewCard.className = 'card';
+  reviewCard.innerHTML = `
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <span class="card-num">✦</span>
+        <h2>Dib-u-eegista Bilaha</h2>
+      </div>
+    </div>
+    <div class="month-select">
+      Bisha:
+      <select id="monthPicker"></select>
+    </div>
+    <div id="reviewFields"></div>
+  `;
+  main.appendChild(reviewCard);
+
+  const picker = reviewCard.querySelector('#monthPicker');
+  const now = new Date();
+  for(let i=0;i<12;i++){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    const key = monthKey(d);
+    const label = SOMALI_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    const opt = document.createElement('option');
+    opt.value = key; opt.textContent = label;
+    picker.appendChild(opt);
+  }
+  picker.addEventListener('change', () => loadReview(picker.value));
+
+  const fields = reviewCard.querySelector('#reviewFields');
+  REVIEW_QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-q';
+    div.innerHTML = `<label>${i+1}. ${q}</label><textarea data-q="${i}" placeholder="Qor jawaabtaada..."></textarea>`;
+    fields.appendChild(div);
+  });
+  const note = document.createElement('div');
+  note.className = 'save-note';
+  note.id = 'reviewSaveNote';
+  note.textContent = 'La keydiyay ✓';
+  reviewCard.appendChild(note);
+
+  let reviewSaveTimer = null;
+  fields.addEventListener('input', (e) => {
+    const idx = e.target.dataset.q;
+    if(idx === undefined) return;
+    clearTimeout(reviewSaveTimer);
+    reviewSaveTimer = setTimeout(async () => {
+      const key = picker.value;
+      const answers = {};
+      fields.querySelectorAll('textarea').forEach(t => answers[t.dataset.q] = t.value);
+      const ok = await saveWithRetry('review:' + key, JSON.stringify(answers), 3);
+      const n = document.getElementById('reviewSaveNote');
+      n.textContent = ok ? 'La keydiyay ✓' : 'Kaydintu ma shaqeynin, isku day mar kale';
+      n.classList.add('show');
+      setTimeout(()=> n.classList.remove('show'), 1800);
+    }, 500);
+  });
+
+  loadReview(monthKey(now));
+
+  async function loadReview(key){
+    let answers = {};
+    try{
+      const res = await window.storage.get('review:' + key, false);
+      answers = res && res.value ? JSON.parse(res.value) : {};
+    }catch(e){ answers = {}; }
+    fields.querySelectorAll('textarea').forEach(t => {
+      t.value = answers[t.dataset.q] || '';
+    });
+  }
+
+  const q2 = document.createElement('div');
+  q2.className = 'quote-box';
+  q2.innerHTML = `
+    <span class="star8 corner tl"></span><span class="star8 corner tr"></span>
+    <span class="star8 corner bl"></span><span class="star8 corner br"></span>
+    <div class="quote-label">Hal-ku-dhegga Bilaha ah</div>
+    <p class="quote-text">"Bil kasta waa fursad cusub oo aan ku qiimeeyo safarkayga, ku saxo khaladaadkayga, kuna dhiso nooc iga wanaagsan sidii aan ahaa."</p>
+  `;
+  main.appendChild(q2);
+}
+
+loadToday().then(appendStaticContent);
+
+/* ---------------- PWA: register service worker + install ---------------- */
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+}
+
+(function setupInstall(){
+  const installBtn = document.getElementById('installBtn');
+  const installHint = document.getElementById('installHint');
+  let deferredPrompt = null;
+
+  function isInstalled(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || (window.navigator.standalone === true);
+  }
+
+  function showInstallUI(){
+    if(!installBtn) return;
+    if(deferredPrompt && !isInstalled()){
+      installBtn.classList.remove('hidden');
+    } else {
+      installBtn.classList.add('hidden');
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallUI();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    showInstallUI();
+    if(installHint){ installHint.textContent = 'App-ga ayaa si guul leh loo rakibay. Waxaad ka heleysaa bogga gurigaaga.'; installHint.classList.remove('hidden'); }
+  });
+
+  if(installBtn){
+    installBtn.addEventListener('click', async () => {
+      if(!deferredPrompt){
+        showInstallUI();
+        return;
+      }
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      showInstallUI();
+    });
+  }
+
+  // Already running as an installed app? show the mobile/hint fallback only.
+  if(isInstalled()){
+    deferredPrompt = null;
+    showInstallUI();
+  }
+
+  // If install isn't supported or prompt never fires, offer a tip on small screens.
+  setTimeout(() => {
+    if(!deferredPrompt && !isInstalled() && window.innerWidth <= 640){
+      if(installHint) installHint.classList.remove('hidden');
+    }
+  }, 2500);
+})();
+</script>
+
+</body>
+</html>
